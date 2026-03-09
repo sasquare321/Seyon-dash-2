@@ -1348,12 +1348,11 @@ export default function SeyonHQ() {
 
   const accentColor  = company==="studios" ? C.accent : company==="analytics" ? C.anTeal : C.text;
 
-  
   return (
-    <div style={{ background:C.bg, minHeight:"100vh", color:C.text, fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,sans-serif" }}>
+    <div style={{ background:C.bg, minHeight:"100vh", width:"100%", color:C.text, fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,sans-serif" }}>
       {/* Header */}
       <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 28px" }}>
-        <div style={{ maxWidth:1400, margin:"0 auto", display:"flex", alignItems:"center", justifyContent:"space-between", height:60 }}>
+        <div style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", height:60 }}>
           <div style={{ display:"flex", alignItems:"center", gap:16 }}>
             {/* Logo */}
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
@@ -1433,7 +1432,7 @@ export default function SeyonHQ() {
       {/* Tab Nav — only show for Studios / Analytics */}
       {company!=="hq"&&(
         <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 28px" }}>
-          <div style={{ maxWidth:1400, margin:"0 auto", display:"flex", gap:2 }}>
+          <div style={{ width:"100%", display:"flex", gap:2 }}>
             {activeTabs.map(t=>(
               <button key={t.id} onClick={()=>setActiveTab(t.id)} style={{ background:activeTab===t.id?"rgba(255,255,255,0.05)":"transparent", border:"none", borderBottom:`2px solid ${activeTab===t.id?accentColor:"transparent"}`, color:activeTab===t.id?C.text:C.muted2, padding:"13px 20px", fontSize:13, fontWeight:activeTab===t.id?700:400, cursor:"pointer", transition:"all 0.12s", borderRadius:"4px 4px 0 0" }}>
                 {t.label}
@@ -1444,7 +1443,7 @@ export default function SeyonHQ() {
       )}
 
       {/* Content */}
-      <div style={{ maxWidth:1400, margin:"0 auto", padding:"24px 28px" }}>
+      <div style={{ width:"100%", boxSizing:"border-box", padding:"24px 28px" }}>
         {company==="hq" && <HQ_OverviewTab setCompany={setCompany} setStudioTab={setStudioTab} setAnTab={setAnTab}/>}
 
         {company==="studios" && studioTab==="command"  && <S_CommandTab/>}
@@ -1463,7 +1462,7 @@ export default function SeyonHQ() {
 
       {/* Footer */}
       <div style={{ borderTop:`1px solid ${C.border}`, padding:"12px 28px", background:C.surface, marginTop:20 }}>
-        <div style={{ maxWidth:1400, margin:"0 auto", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+        <div style={{ width:"100%", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
           <div style={{ fontSize:10, color:C.muted }}>Seyon HQ © 2026 · CEO: <span style={{ color:C.yellow }}>Bhuvaneshwaran Prakasam</span> · Studios + Analytics · Claude + n8n + OpenClaw</div>
           <div style={{ display:"flex", gap:20 }}>
             {[{l:"Studios M1",v:"₹10.2L ✓",c:C.green},{l:"Analytics",v:"Building",c:C.anTeal},{l:"Combined Infra",v:"~₹11.5K",c:C.indigo}].map((s,i)=>(
